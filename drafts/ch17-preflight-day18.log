@@ -1,0 +1,24 @@
+======================================================================
+TROPICAL QUARTIC: heights c(i,j) = i^2 + j^2 + i*j
+======================================================================
+  16 faces, all unit triangles -> smooth tropical quartic
+  16 vertices, 18 bounded edges, 12 rays (4 per direction);
+  balancing at all vertices; genus = 18 - 16 + 1 = 3 = # interior points
+  2-core (skeleton): 13 vertices, 15 edges, genus 3;
+  stripped leaves [0, 1, 2] (the three corner faces), 3 bridges removed
+  star of (1, 1): 6 faces, inducing a 6-cycle in the skeleton
+  star of (1, 2): 6 faces, inducing a 6-cycle in the skeleton
+  star of (2, 1): 6 faces, inducing a 6-cycle in the skeleton
+  cycles 0,1 share exactly the edge (7, 13)
+  cycles 0,2 share exactly the edge (11, 13)
+  cycles 1,2 share exactly the edge (13, 14)
+  all three cycles pass through vertex 13 (dual to the central triangle (6, 7, 10) = the three interior points)
+  skeleton metric length = 10 + 5*sqrt(2) = 17.071068
+  skeleton is bridgeless -> Abel-Jacobi injective (BN Thm 1.8 applies)
+  Jac(skeleton) = Z/7 x Z/28, order 196 (Kirchhoff det = SNF product = 196)
+  full 16-vertex graph: same SNF [.., 7, 28], order 196 -- trees invisible again
+  K = sum of the 4 degree-3 vertices, deg K = 4 = 2g-2
+  AJ injective (13 distinct classes); vertex-class orders {28: 6, 7: 2, 14: 4} -- NOT uniform (contrast day 17: Petersen, vertex-transitive, every class order 10)
+  Riemann-Roch: r(0)=0, r(K)=g-1=2, identity verified on 12 random divisors
+
+ALL CHECKS PASSED
