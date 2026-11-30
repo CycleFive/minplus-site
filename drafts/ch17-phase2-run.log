@@ -1,0 +1,64 @@
+======================================================================
+QUARTIC (Day 18): genus 3, three hexagons, Jac = Z/7 x Z/28
+======================================================================
+  16 faces/vertices, 18 bounded edges, 12 rays; skeleton 13v/15e,
+  bridgeless (2-edge-connected) -> AJ injective (BN Thm 1.8)
+  three hexagonal star cycles pairwise share exactly one edge
+  [(7, 13), (11, 13), (13, 14)]; all pass through vertex 13 (dual to
+  the central triangle, the face whose corners are the 3 interior pts)
+  Jac(skeleton) = Z/7 x Z/28, order 196 (Kirchhoff det = SNF product);
+  full 16-vertex graph identical SNF -- trees invisible at genus 3
+  AJ injective (13 classes); vertex orders {7: 2, 14: 4, 28: 6}
+  -- NOT uniform (contrast Ch. 16: Petersen, all 10)
+  Riemann-Roch at genus 3: r(0)=0, r(K)=2, identity on 12 random divisors
+
+======================================================================
+QUINTIC (Day 19): genus 6, six hexagons, Jac = Z/82 x Z/410
+======================================================================
+  lattice-inverse AJ orders == Baker-Norine orders at every quartic
+  vertex -> the lattice method is trusted at 22 vertices, where the
+  BN subset table would need 2^21 subsets
+  25 faces/vertices, 30 bounded edges, 15 rays; skeleton 22v/27e, bridgeless
+  six hexagons: share exactly one edge iff interior points differ by
+  a primitive triangular step; 9 shared edges, 6 disjoint pairs, no
+  common vertex; 4 curve vertices each lie on exactly 3 hexagons
+  Jac(skeleton) = Z/82 x Z/410, order 33620 = 2^2*5*41^2 (SNF = det);
+  full 25-vertex graph identical SNF -- trees invisible at genus 6
+  AJ injective (22 classes, lattice-checked); vertex orders
+  {41: 2, 205: 3, 410: 16} = 410/(1,2,10); lcm = 410 = exponent
+  K = sum of the 10 degree-3 vertices, each coefficient 1 (multiplicity-
+  free); deg K = 10 = 2g-2
+
+======================================================================
+DHAR (Day 20): burning test + fast reduce, validated on 490 divisors
+======================================================================
+  C6: 200 divisors -- Dhar == brute force, fast == BN
+  Petersen: 150 divisors -- Dhar == brute force, fast == BN
+  quartic skeleton (13v): 100 divisors -- Dhar == brute force, fast == BN
+  quartic skeleton, concentrated debt: 40 divisors -- Dhar == brute force, fast == BN
+  490/490: the burning test and the fast reducer agree with the
+  subset machinery everywhere both can run
+  burning exhibit: 3 chips on vertex 6 (degree 2,
+  distance 7 from q): fire burns 21/22 vertices, stalls
+  exactly on {6} -- a one-vertex violating set, seen by eye
+  hand cases: r(0) = 0, r((q)) = 0
+  Riemann-Roch identity on Day 20's 9 recorded rows (degrees
+  2, 6, 7): every (r(D), r(K-D)) reproduced by FastCF, identity holds
+  r(K) = 5 = g-1: Day 20's 223 s enumeration; Phase 2 clean re-run
+  227.8 s, cache 80,732 (code/ch17_phase2_rk.py) -- see header
+
+======================================================================
+PHASE 2 (2026-11-30): referee items R1, R2, Try It 4, naming
+======================================================================
+  q named: quartic face 3 {(0,3),(1,2),(1,3)}; quintic face 1
+  {(3,0),(3,1),(4,0)}; stall vertex face 9 {(0,4),(1,3),(1,4)}
+  R1 all-pairs orders: quartic {7: 15, 14: 21, 28: 42} (78 pairs),
+  quintic {41: 24, 82: 33, 205: 36, 410: 138} (231 pairs) -- base-point-free
+  R1: the draft histograms hold for 3/13 (quartic) and 6/22 (quintic) base points -- they are q's, and q is named
+  Try It 4 asserted: lcm(1,2,5,41,82,410) = 410
+  R2 hard validation: 377 divisors (184 genuinely
+  q-reduced, full subset scans) -- Dhar == subset, fast == BN on all
+
+ALL CHAPTER-17 ASSERTIONS PASSED (Phase 2 program: the r(K) long
+pole lives in code/ch17_phase2_rk.py, the exhaustive Riemann-Roch
+cross-check in code/ch17_phase2_sumset.py -- see header)

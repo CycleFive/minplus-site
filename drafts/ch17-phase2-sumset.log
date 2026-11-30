@@ -1,0 +1,34 @@
+R3 arithmetic: C(27,5) = 80,730 = sum_{s=0..5} C(21+s, s) = the number of E of degree <= 5 at n = 22; Day 20's 80,735 = that + 5 s=6 probes -- a loop-order artifact, not corroboration
+
+quartic skeleton: |Jac| = 196, genus 3, K deg 4
+  |S_1| = 13
+  |S_2| = 73
+  |S_3| = 196
+  |S_4| = 196
+  |S_5| = 196
+  Riemann-Roch verified on all 1,372 (class, degree) pairs, degrees -1..5
+  r(K) = 2 by the sumset route
+  max rank by degree 0..5: [0, 0, 0, 1, 2, 2]; gonality 3
+
+quintic skeleton: |Jac| = 33620, genus 6, K deg 10
+  |S_1| = 22
+  |S_2| = 232
+  |S_3| = 1522
+  |S_4| = 6658
+  |S_5| = 19177
+  |S_6| = 33620
+  |S_7| = 33620
+  |S_8| = 33620
+  |S_9| = 33620
+  |S_10| = 33620
+  |S_11| = 33620
+  Riemann-Roch verified on all 437,060 (class, degree) pairs, degrees -1..11
+  r(K) = 5 by the sumset route
+  max rank by degree 0..11: [0, 0, 0, 0, 1, 2, 2, 2, 3, 4, 5, 5]; gonality 4
+
+Optional item: degree-5 classes with r = 2: 1
+  the unique such class H satisfies 2H ~ K (key equality)
+  degree-4 classes with r = 1: 22; H - (v) over all v: 22 distinct
+  every degree-4 rank-1 class is H - (v) for a unique vertex v
+
+ALL CHAPTER-17 PHASE-2 SUMSET ASSERTIONS PASSED (R3 + optional)

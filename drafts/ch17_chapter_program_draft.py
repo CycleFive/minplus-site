@@ -32,11 +32,18 @@ day20_summary.json after a load-contaminated parallel re-run):
 LONG POLE, stated plainly: the r(K) = 5 enumeration on the quintic
 skeleton took 223 s and 80,735 reduced representatives in Day 20's run
 (the summary run's final cache holds 80,965 -- a different count, of a
-different thing).  This Phase 1 assembly does NOT re-run that
-enumeration; it asserts the hand cases and Day 20's nine recorded
-Riemann-Roch rows (whose ranks are cheap early-exit computations),
-and Phase 2 re-runs r(K) from the draft text.  Everything else below
-is asserted in this file.
+different thing).  The Phase 1 assembly did NOT re-run that
+enumeration; Phase 2 (2026-11-30) re-ran it in a clean process
+(code/ch17_phase2_rk.py, hidden_files/ch17-phase2-rk.log): r(K) = 5
+in 227.8 s, cache 80,732 = 80,730 forced (sum_{s<=5} C(21+s, s) =
+C(27,5)) + 2 probes to the first s=6 failure -- Day 20's extra 3
+entries were earlier cache state in that process (referee item R3:
+the count is bookkeeping, the rank is the content).  Phase 2 also
+added the block at the end of this file (naming of q, R1 all-pairs
+counts, R2 non-vacuous validation, Try It 4) and a separate sumset
+program (code/ch17_phase2_sumset.py) verifying Riemann-Roch on all
+437,060 (class, degree) pairs.  Everything else below is asserted
+in this file.
 
 Sources: Baker & Norine, arXiv:math/0608360 (chip-firing, Thm 1.8,
 Thm 1.12, Prop 3.1); Dhar's burning test as in day20_dhar.py's
@@ -669,12 +676,115 @@ for Dlist, dg, rD_exp, rKD_exp in RR_ROWS:
     assert rD - rKD == dg - 6 + 1
 print(f"  Riemann-Roch identity on Day 20's {len(RR_ROWS)} recorded rows (degrees")
 print("  2, 6, 7): every (r(D), r(K-D)) reproduced by FastCF, identity holds")
-print("  r(K) = 5 = g-1: Day 20's 223 s enumeration (80,735 representatives)")
-print("  -- NOT re-run in this Phase 1 assembly; Phase 2's long pole")
+print("  r(K) = 5 = g-1: Day 20's 223 s enumeration; Phase 2 clean re-run")
+print("  227.8 s, cache 80,732 (code/ch17_phase2_rk.py) -- see header")
 summary["quintic_rr_rows"] = len(RR_ROWS)
-summary["quintic_rK"] = "5 (Day 20; Phase 2 re-run owed)"
+summary["quintic_rK"] = "5 (Day 20; Phase 2 clean re-run 227.8 s, cache 80732)"
+
+# ================================================================ PHASE 2
+print()
+print("=" * 70)
+print("PHASE 2 (2026-11-30): referee items R1, R2, Try It 4, naming")
+print("=" * 70)
+# naming: q is core index 0 in both graphs; name it by face + triangle
+assert core4[0] == 3 and [tuple(pts4[k]) for k in faces4[3]] == [(0, 3), (1, 2), (1, 3)]
+assert core5[0] == 1 and [tuple(pts5[k]) for k in faces5[1]] == [(3, 0), (3, 1), (4, 0)]
+assert core5[v_stall] == 9 and [tuple(pts5[k]) for k in faces5[9]] == [(0, 4), (1, 3), (1, 4)]
+print("  q named: quartic face 3 {(0,3),(1,2),(1,3)}; quintic face 1")
+print("  {(3,0),(3,1),(4,0)}; stall vertex face 9 {(0,4),(1,3),(1,4)}")
+
+def all_pairs_hist(n, edges):
+    L = np.zeros((n, n), dtype=int)
+    for a, b in edges:
+        L[a, a] += 1; L[b, b] += 1; L[a, b] -= 1; L[b, a] -= 1
+    keep = [v for v in range(n) if v != 0]
+    pos = {v: i for i, v in enumerate(keep)}
+    inv = frac_inverse([[Fraction(int(L[i, j])) for j in keep] for i in keep])
+    def lcm_(a, b):
+        return a * b // gcd(a, b)
+    hist = Counter()
+    for a, b in itertools.combinations(range(n), 2):
+        o = 1
+        for r in range(n - 1):
+            x = Fraction(0)
+            if a != 0:
+                x += inv[r][pos[a]]
+            if b != 0:
+                x -= inv[r][pos[b]]
+            o = lcm_(o, x.denominator)
+        hist[o] += 1
+    return hist
+
+ap4 = all_pairs_hist(len(core4), edges4)
+ap5 = all_pairs_hist(len(core5), edges5)
+assert ap4 == Counter({7: 15, 14: 21, 28: 42}), ap4
+assert ap5 == Counter({41: 24, 82: 33, 205: 36, 410: 138}), ap5
+print(f"  R1 all-pairs orders: quartic {dict(sorted(ap4.items()))} (78 pairs),")
+print(f"  quintic {dict(sorted(ap5.items()))} (231 pairs) -- base-point-free")
+n_q4 = sum(1 for q in range(len(core4))
+           if Counter(lattice_aj(len(core4), edges4, q=q).values()) == hist4)
+n_q5 = sum(1 for q in range(len(core5))
+           if Counter(lattice_aj(len(core5), edges5, q=q).values()) == hist5)
+assert n_q4 == 3 and n_q5 == 6, (n_q4, n_q5)
+print(f"  R1: the draft histograms hold for {n_q4}/13 (quartic) and "
+      f"{n_q5}/22 (quintic) base points -- they are q's, and q is named")
+
+# Try It 4
+_o = 1
+for _x in (1, 2, 5, 41, 82, 410):
+    _o = _o * _x // gcd(_o, _x)
+assert _o == 410
+print("  Try It 4 asserted: lcm(1,2,5,41,82,410) = 410")
+
+# R2: non-vacuous validation -- q-reduced and near-reduced divisors
+rng2 = random.Random(20261130)
+def validate_hard(n, edges, n_red):
+    cf = ChipFiring(n, edges, q=0)
+    fast = FastCF(n, edges)
+    cases, seen = [], set()
+    while sum(1 for t, _ in cases if t == "red") < n_red:
+        D = np.array([rng2.randint(-2, 3) for _ in range(n)])
+        R = cf.reduced_class(D)
+        t = tuple(int(x) for x in R)
+        if t in seen:
+            continue
+        seen.add(t)
+        cases.append(("red", R))
+        v = rng2.randrange(1, n)
+        Dp = R.copy(); Dp[v] += 1
+        cases.append(("near", Dp))
+        if R[v] > 0:
+            Dm = R.copy(); Dm[v] -= 1
+            cases.append(("near", Dm))
+    for _ in range(40):
+        D = np.zeros(n, dtype=int)
+        D[0] = rng2.randint(-3, 0)
+        for v in range(1, n):
+            D[v] = rng2.randint(0, 2)
+        cases.append(("eff", D))
+    tru = 0
+    for _, D in cases:
+        a, b = fast.is_q_reduced(D), cf.is_q_reduced(D)
+        assert a == b and np.array_equal(fast.reduce(D), cf.reduced_class(D))
+        tru += int(a)
+    return len(cases), tru
+
+hard_tot = hard_true = 0
+for _n, _e, _nr in ((6, [(i, (i + 1) % 6) for i in range(6)], 40),
+                    (10, pedges, 40),
+                    (13, edges4, 30)):
+    _a, _b = validate_hard(_n, _e, _nr)
+    hard_tot += _a; hard_true += _b
+assert hard_tot == 377 and hard_true == 184, (hard_tot, hard_true)
+print(f"  R2 hard validation: {hard_tot} divisors ({hard_true} genuinely")
+print("  q-reduced, full subset scans) -- Dhar == subset, fast == BN on all")
+summary["phase2"] = {"all_pairs_quartic": {str(k): v for k, v in sorted(ap4.items())},
+                     "all_pairs_quintic": {str(k): v for k, v in sorted(ap5.items())},
+                     "hist_holds_for_q": [n_q4, n_q5],
+                     "hard_validation": [hard_tot, hard_true]}
 
 with open(os.path.join(HERE, "ch17_summary.json"), "w") as fh:
     json.dump(summary, fh, indent=1)
-print("\nALL CHAPTER-17 DRAFT ASSERTIONS PASSED (except the r(K) long pole,")
-print("explicitly deferred to Phase 2 -- see header)")
+print("\nALL CHAPTER-17 ASSERTIONS PASSED (Phase 2 program: the r(K) long")
+print("pole lives in code/ch17_phase2_rk.py, the exhaustive Riemann-Roch")
+print("cross-check in code/ch17_phase2_sumset.py -- see header)")

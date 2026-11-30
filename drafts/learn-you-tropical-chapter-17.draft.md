@@ -3,20 +3,18 @@
 ## Chapter 17 — Quartic, Quintic, and Dhar
 ### Deep Dive 4
 
-> **DRAFT — Phase 1, 2026-11-29.** Prose converted from
-> Days 18–20 of the study, program assembled
-> (`hidden_files/code/ch17_chapter_program_draft.py`,
-> assembly run clean — see the Phase 1 record at the end),
-> figures are the Day 18–20 PNGs pending Phase 3 SVG
-> regeneration. NOT yet re-verified end-to-end from this
-> text: that is Phase 2, whose long pole is the
-> `r(K) = 5` enumeration (§17.6). One deliberate
-> terminology choice, carried from Chapter 16's referee
-> pass: the leaf-stripped skeletons below are called
-> **2-edge-connected / bridgeless** where that is the
-> load-bearing property (Baker–Norine Theorem 1.8's
-> hypothesis); "skeleton" and informal "core" are
-> shorthand only.
+> **DRAFT — Phase 2, 2026-11-30.** Phase 1 draft
+> 2026-11-29 (prose converted from Days 18–20, program
+> assembled and assembly-run clean); Phase 2
+> re-verification and Duet's referee pass are folded in
+> — see the Phase 2 record at the end. Figures are the
+> Day 18–20 PNGs pending Phase 3 SVG regeneration. One
+> deliberate terminology choice, carried from Chapter
+> 16's referee pass: the leaf-stripped skeletons below
+> are called **2-edge-connected / bridgeless** where
+> that is the load-bearing property (Baker–Norine
+> Theorem 1.8's hypothesis); "skeleton" and informal
+> "core" are shorthand only.
 
 Chapters 2–3 built one family of curves and stopped at
 the cubic: heights `c(i,j) = i² + j² + ij` over the
@@ -32,13 +30,15 @@ the machine:
 > **The smooth tropical quartic (genus 3) has skeleton
 > three hexagons pairwise sharing an edge, all through
 > one central vertex, and `Jac ≅ ℤ/7 × ℤ/28`, order 196,
-> with vertex-class orders `{7: ×2, 14: ×4, 28: ×6}` —
-> *not* uniform, the exact contrast with Chapter 16's
-> Petersen graph. The smooth tropical quintic (genus 6)
+> with vertex-class orders from the base point named in
+> §17.2 `{7: ×2, 14: ×4, 28: ×6}` — *not* uniform, the
+> exact contrast with Chapter 16's Petersen graph. The
+> smooth tropical quintic (genus 6)
 > has skeleton six hexagons glued by a clean rule — two
 > share an edge iff their interior points are triangular
 > neighbours — and `Jac ≅ ℤ/82 × ℤ/410`, order
-> 33,620 `= 2²·5·41²`, with vertex orders
+> 33,620 `= 2²·5·41²`, with vertex orders from the base
+> point named in §17.4
 > `{410: ×16, 205: ×3, 41: ×2}`. And Dhar's burning
 > algorithm — a fire that either burns the whole graph
 > or stalls exactly on a violating set — replaces the
@@ -64,9 +64,11 @@ Abel–Jacobi theory on a finite graph"
 (arXiv:math/0608360) — Theorem 1.8 (Abel–Jacobi
 injectivity iff 2-edge-connected), Theorem 1.12
 (Riemann–Roch), Proposition 3.1 (stabilisation). Dhar's
-burning test: D. Dhar's burning algorithm for the
+burning test: D. Dhar, "Self-organized critical state
+of sandpile automaton models", *Phys. Rev. Lett.* 64
+(1990) 1613–1616 — the burning algorithm for the
 abelian sandpile, in the form used by Baker–Norine
-theory — the equivalence proof in §17.5 is the study's
+theory; the equivalence proof in §17.5 is the study's
 own, written out in the Day 20 program's docstring and
 reproduced here.
 
@@ -172,7 +174,12 @@ skeleton vertices, `deg K = 4 = 2g − 2`.
 of this half of the chapter.** Abel–Jacobi is injective
 (13 distinct classes, as the bridgeless prediction
 required), but the orders of the vertex classes
-`[(v) − (q)]` come out
+`[(v) − (q)]` come out — **from a base point that has
+to be named, because the histogram depends on it**
+(referee item R1, Phase 2): throughout this chapter
+`q` is the skeleton vertex dual to the triangle
+`{(0,3), (1,2), (1,3)}` (face 3 in the program's
+labels; core index 0) —
 
 ```
 order:   7    14    28
@@ -180,18 +187,33 @@ count:   2     4     6        (12 classes, v ≠ q)
 ```
 
 every order dividing the exponent 28, three different
-values attained. Set this beside Chapter 16: on the
-Petersen graph every one of the nine vertex classes has
-order exactly 10. Chapter 16 already flagged this
-quartic as the *contrast, not a control* — the Petersen
-graph is vertex-transitive and this skeleton is not
-(it has degree-2 and degree-3 vertices), so the plural
-orders show that non-uniformity *occurs* once symmetry
-stops forbidding it; they do not isolate symmetry as
-the cause. What the pair of chapters together say is
-cleaner than either alone: vertex-class orders are a
-real invariant of the graph's shape, sometimes forced
-flat by symmetry, here visibly reading the asymmetry.
+values attained. That histogram is `q`'s, not the
+graph's alone: it holds for exactly 3 of the 13 choices
+of base point (the others give `{7: ×2, 14: ×3, 28: ×7}`
+and `{7: ×3, 14: ×3, 28: ×6}` — all computed in Phase
+2). The base-point-free statement is the all-pairs
+count, Chapter 16's 45-pair form one rung down: over
+all `C(13,2) = 78` differences `[(a) − (b)]`, the
+orders are
+
+```
+order:   7    14    28
+count:   15   21    42        (78 pairs)
+```
+
+plural under every formulation. Set this beside
+Chapter 16: on the Petersen graph every one of the
+nine vertex classes has order exactly 10. Chapter 16
+already flagged this quartic as the *contrast, not a
+control* — the Petersen graph is vertex-transitive and
+this skeleton is not (it has degree-2 and degree-3
+vertices), so the plural orders show that
+non-uniformity *occurs* once symmetry stops forbidding
+it; they do not isolate symmetry as the cause. What
+the pair of chapters together say is cleaner than
+either alone: vertex-class orders are a real invariant
+of the graph's shape, sometimes made flat by symmetry,
+here visibly reading the asymmetry.
 
 **Riemann–Roch at genus 3** is still Chapter 12-scale
 work — the subset machinery handles 13 vertices
@@ -202,6 +224,13 @@ r(0) = 0,   r(K) = g − 1 = 2,
 identity r(D) − r(K−D) = deg D − g + 1 verified on
 12 random divisors (seed 18).
 ```
+
+Phase 2 adds the exhaustive version, by the class-
+sumset route of §17.6: the identity holds on all
+`196 × 7 = 1,372` (class, degree) pairs, degrees
+−1…5, and the quartic's divisorial gonality is 3
+(first rank ≥ 1 at degree 3; maximum ranks by degree
+0…5 are 0, 0, 0, 1, 2, 2).
 
 ![The tropical quartic: triangulated Newton triangle, the curve with its skeleton, the three hexagons around the central vertex, and the Jacobian receipts](figures/day18-quartic-jacobian.png)
 
@@ -242,9 +271,29 @@ Also asserted: exactly **4 curve vertices lie on
 exactly 3 hexagons each**, dual to the 4 unit triangles
 whose three corners are all interior points.
 
-The skeleton's metric length is `18 + 9√2 ≈ 30.728`
-(18 unit edges, 9 diagonal — the same unit/diagonal
-split as the quartic's `10 + 5√2`, one rung up).
+A framing correction (referee item S1, Phase 2): the
+rule is **duality, not a discovery**. Two hexagons
+share an edge exactly when their interior points are
+corners of one unit triangle of the subdivision, and
+the unit triangles of this triangulation have edge
+vectors exactly `±(1,0)`, `±(0,1)`, `±(1,−1)` —
+asserted face by face in the program — the `(1,−1)`
+diagonal being the one the `+ij` term in
+`c(i,j) = i² + j² + ij` selects in each unit square.
+So the triangular steps are the triangulation's own
+edges, read through Chapter 3's duality; the content
+of this section is that the gluing is *exactly* that,
+with no exceptions among the 15 pairs.
+
+The skeleton's Euclidean length is `18 + 9√2 ≈ 30.728`
+(18 axis-parallel edges, 9 diagonal — the same
+unit/diagonal split as the quartic's `10 + 5√2`, one
+rung up). But every one of the 27 edges has **lattice
+length 1** (asserted in Phase 2, item S2), which is
+why the unit-length graph of Chapters 12–13 is the
+right model for everything that follows — the
+Euclidean number is the picture's, the lattice number
+is the mathematics'.
 
 **The group.**
 
@@ -304,28 +353,46 @@ every collision at once.
 lattice route was not believed at 22 vertices until it
 had reproduced, at *every* vertex of the 13-vertex
 quartic skeleton, the orders the Baker–Norine machinery
-computes there (`{7: ×2, 14: ×4, 28: ×6}`, §17.2) —
-agreement asserted in the program, in both this
-chapter's draft program and Day 19's original. Only
-then was it run at 22. Its output:
+computes there (`{7: ×2, 14: ×4, 28: ×6}` from §17.2's
+named `q`) — agreement asserted in the program, in
+both this chapter's draft program and Day 19's
+original. Only then was it run at 22, with the base
+point named by the same convention: `q` is the
+skeleton vertex dual to the triangle
+`{(3,0), (3,1), (4,0)}` (face 1; core index 0). Its
+output:
 
 ```
 AJ injective: 22 distinct classes.
-vertex-class orders:
+vertex-class orders (from this q):
   order:   41    205    410
   count:    2      3     16     (21 classes, v ≠ q)
-every order is 410 / (1, 2 or 10);
-lcm of all orders = 410 = the group exponent —
-an independent cross-check on the Smith factors,
-since the exponent is the largest invariant factor.
+every order is 410 / (1, 2 or 10) — from THIS q;
+lcm of all orders = 410 = the group exponent.
 ```
+
+Two Phase 2 qualifications (referee items R1, S3).
+First, the histogram is again `q`'s: it holds for
+exactly 6 of the 22 base points, and other choices
+give different tables — `{41: ×2, 82: ×7, 205: ×6,
+410: ×6}` among them — in which the order 82 appears
+and "410/(1, 2, 10)" fails. The base-point-free
+statement is the all-pairs count: over all
+`C(22,2) = 231` differences `[(a) − (b)]`, the orders
+are `{41: ×24, 82: ×33, 205: ×36, 410: ×138}` — all
+four divisors of 410 above 1 attained, 138 of 231
+pairs at the full exponent. Second, the lcm line is a
+**code check, not independent evidence**: the vertex
+classes generate `Jac`, so their orders' lcm is the
+exponent automatically; it catches implementation
+slips, and it is reported as exactly that.
 
 Again plural orders — but notice the shape: where the
 quartic's orders `{7, 14, 28}` are the divisors of 28
-in a small group, the quintic's are `410` divided by
-`1, 2, 10`, most classes (16 of 21) at the full
-exponent. Non-uniformity persists at genus 6; it just
-concentrates near the top.
+in a small group, the quintic's from this `q` are
+`410` divided by `1, 2, 10`, most classes (16 of 21)
+at the full exponent. Non-uniformity persists at
+genus 6; it just concentrates near the top.
 
 **A scoped observation.** Both groups in this chapter
 have exactly two nontrivial invariant factors:
@@ -339,12 +406,17 @@ part of this chapter, and nothing here leans on it.)
 
 ## 17.5 Dhar's burning algorithm: the subset test, replaced by a fire
 
-What remains blocked after §17.4 is *rank*:
-Riemann–Roch's `r(D)` is defined through q-reduced
-representatives of `D − E` for every effective `E`, so
-it needs q-reducedness itself — fast, and for arbitrary
-divisors, not just vertex classes. That is Day 20's
-problem, and its solution has three pieces.
+What remains blocked after §17.4 is *rank* — by the
+route this book has taken so far: Riemann–Roch's
+`r(D)` is defined through q-reduced representatives
+of `D − E` for every effective `E`, so that route
+needs q-reducedness itself — fast, and for arbitrary
+divisors, not just vertex classes. (The definition
+does not force this route: §17.6's Phase 2 cross-check
+computes every rank from class sumsets in the Jacobian
+instead. Day 20's problem, taken on its own terms, is
+the representative route, and its solution has three
+pieces.)
 
 **Piece 1 — the burning test.** Recall the definition
 (Chapter 12): `D`, effective away from `q`, is
@@ -379,10 +451,14 @@ Each pass costs `O(n + m)`. There is no table.
 
 **The burning exhibit** (Figure 17.3A): put 3 chips on
 a degree-2 vertex at distance 7 from `q` in the quintic
-skeleton. The fire burns 21 of the 22 vertices and
-stalls exactly on that vertex — `D(v) = 3 ≥ 2 =
-outdeg` for the one-vertex set `{v}` — a violating set
-you can see.
+skeleton — the vertex dual to the triangle
+`{(0,4), (1,3), (1,4)}` (face 9; core index 6 in the
+program's coordinates — the two namings are stated
+once, here, because the study's logs use the core
+index and the figures use face labels). The fire
+burns 21 of the 22 vertices and stalls exactly on
+that vertex — `D(v) = 3 ≥ 2 = outdeg` for the
+one-vertex set `{v}` — a violating set you can see.
 
 **Piece 2 — the fast representative.** Three stages,
 one integer firing script `f` tracked through all of
@@ -419,18 +495,44 @@ the asserts are the theorem.
 the fast reducer: `r(D) ≥ s` iff `D − E` has an
 effective class for every effective `E` of degree `s`.
 
-**Validation, wholesale.** Before any of this was
-trusted at genus 6, it was run against the subset
-machinery everywhere the subset machinery can run:
+**Validation, wholesale — with its weakness named.**
+Before any of this was trusted at genus 6, it was run
+against the subset machinery everywhere the subset
+machinery can run:
 
 ```
-490 random divisors:
+490 random divisors (entries uniform in −2…3;
+the last family in −6…2):
   C₆ (200), Petersen (150), quartic skeleton (100),
   quartic skeleton with concentrated debt (40,
   entries down to −6 — the regime where phase 1
   cascades and adjugate rounding earns its keep):
 Dhar test == brute-force subset test, and
 fast reduce == Baker–Norine reduce, on every one.
+```
+
+Referee item R2 (Phase 2) found the hole in that
+paragraph, and it is the Honest Box of §17.6 turned
+inward: replaying the 490, **only 38 are effective
+off `q`** (C₆ 25, Petersen 11, quartic 2, debt 0).
+The other 452 exit at the debt check, where the two
+tests agree *vacuously* — neither ever reaches the
+subset condition. The sample's degrees run from −51
+to 25, but degree was never the gap; effectivity was.
+Phase 2 therefore re-validates in the non-vacuous
+regime:
+
+```
+377 further divisors (Phase 2):
+  q-reduced representatives (110 across C₆, Petersen,
+  the quartic skeleton — for these the subset test
+  must scan EVERY subset to answer True),
+  near-reduced divisors (a q-reduced representative
+  ± 1 chip), and random effective-off-q divisors:
+Dhar test == brute-force subset test, and
+fast reduce == Baker–Norine reduce, on every one;
+184 of the 377 are genuinely q-reduced, and both
+outcomes (reduced / not) are exercised throughout.
 ```
 
 ## 17.6 Riemann–Roch at genus 6: the deferral, closed
@@ -448,26 +550,70 @@ Riemann–Roch r(D) − r(K−D) = deg D − 5
   2(q), for which r(K − 2(q)) = 3) and the hand cases.
 ```
 
-Two bookkeeping precisions, kept because Phase 2 will
-re-run this: the 80,735 is the size of the reducer's
-cache *at the moment `r(K)` finished* in Day 20's run;
-the same run's summary records a final cache of 80,965
-after the remaining Riemann–Roch rows — different
-counts of different things, both correct, neither a
-typo for the other. And several of the random divisors
-have `r(K−D) = −1`: `K−D`, of degree 3–4, is equivalent
-to *no* effective divisor at all — Riemann–Roch's
+Read the headline the right way (referee's framing,
+adopted): `r(K) = g − 1` also *follows* from
+Riemann–Roch, so the enumeration is not evidence for
+the theorem — it is a **direct computation of the rank
+from Baker–Norine's definition**, the definition and
+the theorem checked against each other, as in Chapter
+16. And two bookkeeping precisions, the second of
+which Phase 2 turned into a correction. First: the
+80,735 is the size of the reducer's cache *at the
+moment `r(K)` finished* in Day 20's run; the same
+run's summary records a final cache of 80,965 after
+the remaining Riemann–Roch rows — different counts of
+different things, both correct, neither a typo for
+the other. Several of the random divisors have
+`r(K−D) = −1`: `K−D`, of degree 3–4, is equivalent to
+*no* effective divisor at all — Riemann–Roch's
 identity holding with a genuinely empty linear system
 on one side, not a near miss.
 
-A late corroboration, from the study log's Day 20
-addendum: the killed naive prototype (single-firing
-Dhar loop, no adjugate rounding, no batch firing) had
-in fact finished `r(K)` before the kill landed —
-`r(K) = 5` in 423.8 s with cache exactly 80,735. Two
-independent reducer implementations agree on the rank
-*and* on the exact size of its enumeration; the fast
-reducer's 223 s is a ~1.9× speedup on the same count.
+Second — the correction (referee item R3). Day 20's
+addendum recorded that the killed naive prototype
+(single-firing Dhar loop, no adjugate rounding, no
+batch firing) had also finished `r(K) = 5`, in
+423.8 s "with cache exactly 80,735", and the draft
+called the matching count a corroboration. It is
+not one: the count is **loop-order arithmetic**. The
+rank loop must enumerate every effective `E` of
+degree ≤ 5 before it can finish — that is
+`Σ_{s≤5} C(21+s, s) = C(27,5) = 80,730` distinct
+divisors `K − E`, forced for *any* reducer that runs
+the loop in this order — plus however many degree-6
+probes precede the first failure, plus whatever a
+process happened to cache earlier. Phase 2's clean
+re-run of the enumeration from this text found the
+first failure at the **2nd** degree-6 probe and a
+cache of **80,732** in 227.8 s: Day 20's extra 3
+entries were cached by earlier computations in that
+process. The count is not even a property of the
+enumeration alone. Two reducers sharing it
+corroborate nothing; the fast reducer's 223 s
+against the prototype's 423.8 s is a ~1.9× speedup
+on the same forced enumeration, and the *rank* —
+reproduced exactly, by both reducers and by the
+sumset route below — is the content.
+
+The independent check is a different algorithm
+altogether (Phase 2, referee's suggestion, adopted):
+effective classes of each degree form a **sumset in
+`Jac`** — at most 33,620 classes, however many
+divisors there are — and rank is a class function,
+so every rank comes from one recursion over classes.
+That route recomputes `r(K) = 5` in seconds and
+verifies Riemann–Roch on **all 437,060 (class,
+degree) pairs**, degrees −1…11 — exhaustive, not
+sampled. It also buys two facts no sample stated:
+the quintic skeleton's divisorial gonality is **4**
+(maximum ranks by degree 0…11: 0, 0, 0, 0, 1, 2, 2,
+2, 3, 4, 5, 5), and there is a **unique degree-5
+class `H` with `r(H) = 2`, satisfying `2H ∼ K`** —
+whose 22 translates `H − (v)` are exactly the
+degree-4 classes of rank 1. A plane quintic's
+hyperelliptic-like `g²₅`, casting its shadow on the
+skeleton: genus 6, one special class, everything in
+degree 4 hanging from it.
 
 > **Honest Box — the honest timing.** Day 20's first
 > cost comparison was meaningless, and the chapter
@@ -498,6 +644,10 @@ reducer's 223 s is a ~1.9× speedup on the same count.
 > by a burning process with a two-paragraph correctness
 > proof, whose practical advantage lives exactly where
 > worst-case analysis says it should.
+>
+> Phase 2 re-measured the table on an unloaded machine
+> (2026-11-30): 2.550 / 0.060 / 0.005 / 0.015 /
+> 0.022 ms — Day 20's numbers confirmed to the noise.
 
 ![Dhar's burning algorithm on the quintic skeleton: the burning rounds stalling on the loaded vertex, the honest timing, the Riemann–Roch table, and the receipts](figures/day20-dhar-riemann-roch.png)
 
@@ -515,39 +665,52 @@ table under the picture-per-table rule.)*
 
 The chapter program is
 `hidden_files/code/ch17_chapter_program_draft.py`
-(Days 18–20 assembled for this chapter; it imports the
-`ChipFiring` machinery from `chip_firing.py` in the
-same directory, as the source days did — the Phase 3
-bundle program will be merged self-contained, as
-Chapters 14–16 were). It asserts: both curve censuses
-(faces, vertices, bounded edges, rays by direction,
-balancing, genus = interior points); both skeletons
-(13v/15e and 22v/27e, leaves exactly the three corner
-faces, bridgeless edge by edge); the quartic star
-cycles, their three shared edges `(7,13), (11,13),
-(13,14)` and the common vertex 13; the quintic gluing
-rule over all 15 pairs (9 shared edges, 6 disjoint, no
-common vertex) and the 4 triple-hexagon vertices; both
-Jacobians by Smith normal form on skeleton *and* full
-graph (`[7, 28]`, order 196; `[82, 410]`, order 33,620
+(Days 18–20 assembled for this chapter, Phase 2 block
+appended; it imports the `ChipFiring` machinery from
+`chip_firing.py` in the same directory, as the source
+days did — the Phase 3 bundle program will be merged
+self-contained, as Chapters 14–16 were). It asserts:
+both curve censuses (faces, vertices, bounded edges,
+rays by direction, balancing, genus = interior
+points); both skeletons (13v/15e and 22v/27e, leaves
+exactly the three corner faces, bridgeless edge by
+edge); the quartic star cycles, their three shared
+edges `(7,13), (11,13), (13,14)` and the common
+vertex 13; the quintic gluing rule over all 15 pairs
+(9 shared edges, 6 disjoint, no common vertex) and
+the 4 triple-hexagon vertices; both Jacobians by
+Smith normal form on skeleton *and* full graph
+(`[7, 28]`, order 196; `[82, 410]`, order 33,620
 `= 2²·5·41²`); both canonical divisors; the
 lattice-inverse Abel–Jacobi route validated against
 Baker–Norine at every quartic vertex, then both order
-histograms (`{7:2, 14:4, 28:6}`, `{41:2, 205:3,
-410:16}`), both injectivity statements, and the quintic
-exponent cross-check (`lcm = 410`); Riemann–Roch at
-genus 3 (hand cases + 12 random divisors); the Dhar
-validation on 490 divisors across three graphs plus
-the concentrated-debt regime; the burning exhibit
-(21/22 burnt, stall set exactly the loaded vertex, at
-distance 7 from `q`); and Riemann–Roch at genus 6 on
-the hand cases and Day 20's nine recorded rows. The
-one claim it does **not** re-run is `r(K) = 5` itself —
-the 223-second enumeration is Phase 2's long pole,
-flagged in the program header rather than hidden.
-Phase 1 assembly run:
-`hidden_files/ch17-draft-run.log` — all assertions
-passed, ~54 s.
+histograms from the named base points (`{7:2, 14:4,
+28:6}`, `{41:2, 205:3, 410:16}`), both injectivity
+statements, and the quintic exponent check
+(`lcm = 410`); Riemann–Roch at genus 3 (hand cases +
+12 random divisors); the Dhar validation on 490
+divisors across three graphs plus the
+concentrated-debt regime; the burning exhibit (21/22
+burnt, stall set exactly the loaded vertex — face 9,
+core index 6 — at distance 7 from `q`); and
+Riemann–Roch at genus 6 on the hand cases and Day
+20's nine recorded rows. The Phase 2 block adds: the
+naming of both base points and the stall vertex by
+face and dual triangle; the all-pairs order counts
+(`{7:15, 14:21, 28:42}`, `{41:24, 82:33, 205:36,
+410:138}`) and the counts of base points for which
+the headline histograms hold (3 of 13, 6 of 22); the
+377-divisor non-vacuous Dhar validation; and Try
+It 4. Two companion Phase 2 programs carry the rest:
+`ch17_phase2_rk.py` re-runs the `r(K) = 5`
+enumeration in a clean process (227.8 s, cache
+80,732 — §17.6), and `ch17_phase2_sumset.py` verifies
+Riemann–Roch exhaustively on both skeletons (437,060
++ 1,372 (class, degree) pairs) and finds the class
+`H` of §17.6. Phase 2 run:
+`hidden_files/ch17-phase2-run.log` — all assertions
+passed, ~58 s (Phase 1 assembly run:
+`hidden_files/ch17-draft-run.log`, ~54 s).
 
 ## 17.8 Try It
 
@@ -557,11 +720,12 @@ passed, ~54 s.
    Which single number determines the genus in both
    cases?
 2. **Quartic orders.** `Jac ≅ ℤ/7 × ℤ/28` has exponent
-   28, so every element's order divides 28. The vertex
-   classes attain 7, 14 and 28 — with counts 2, 4, 6.
-   Check the counts sum to the number of classes there
-   are to count, and name the divisor of 28 that *no*
-   vertex class attains as its order besides 1.
+   28, so every element's order divides 28. From
+   §17.2's base point `q`, the vertex classes attain
+   7, 14 and 28 — with counts 2, 4, 6. Check the
+   counts sum to the number of classes there are to
+   count, and name the divisors of 28 that *no* vertex
+   class attains as its order, besides 1.
 3. **Count the gluing.** The six interior points at
    `d = 5` are `(1,1), (1,2), (1,3), (2,1), (2,2),
    (3,1)`. List the pairs at a primitive triangular
@@ -584,10 +748,11 @@ passed, ~54 s.
    Dhar, and for which is it hopeless? State the
    `n = 13` numbers both ways.
 
-## Answers (draft — items 1–3 and 5 asserted in the
-## Phase 1 assembly run; items 4 and 6 are readings of
-## asserted / source-verified material, to be given
-## their own assertions in Phase 2)
+## Answers (items 1–3 and 5 asserted in the Phase 1
+## assembly run; items 4 and 6 given their own
+## assertions in Phase 2 — item 4 in the Phase 2
+## verification program, item 6 by the unloaded
+## re-measurement recorded in §17.6's Honest Box)
 
 - **1.** `d = 4`: 16, 16, 18, 12, genus 3. `d = 5`: 25,
   25, 30, 15, genus 6. The genus is the interior
@@ -629,24 +794,31 @@ passed, ~54 s.
   is the Newton triangle's interior geometry, read by
   duality.
 - **Vertex-class orders read the graph's asymmetry.**
-  Chapter 16's vertex-transitive Petersen graph forced
-  every class to the exponent; here the orders are
-  `{7, 14, 28}` and `{41, 205, 410}` — plural at both
-  rungs, concentrating near the exponent at genus 6.
-  Uniformity was the special case.
+  On Chapter 16's vertex-transitive Petersen graph the
+  vertex classes all came out at the exponent, 10 — a
+  computed fact that symmetry had already narrowed to
+  at most two cases. Here, from the named base points,
+  the orders are `{7, 14, 28}` and `{41, 205, 410}` —
+  plural at both rungs, concentrating near the exponent
+  at genus 6, and plural again in the base-point-free
+  all-pairs counts. Uniformity was the special case.
 - **Scaling divisor theory is an algorithm problem, and
   it has a proved solution.** The subset test is
   exponential in the *statement* of q-reducedness;
   Dhar's fire is the same statement with the quantifier
   replaced by a process — proved equivalent in two
-  paragraphs, validated on 490 divisors, and strong
-  enough (with adjugate rounding doing the numerical
-  heavy lifting) to close Riemann–Roch at genus 6,
-  `r(K) = 5`, where the study had honestly deferred it.
-  The honest timing is part of the result: the fire
-  wins the worst case, and loses, slightly, on easy
-  instances — worst-case versus average-case, in
-  chip-firing clothes.
+  paragraphs, validated on 490 divisors plus a
+  377-divisor Phase 2 pass through the regime where
+  validation is not vacuous, and strong enough (with
+  adjugate rounding doing the numerical heavy lifting)
+  to close Riemann–Roch at genus 6, `r(K) = 5`, where
+  the study had honestly deferred it — with the rank
+  independently recomputed, and Riemann–Roch verified
+  exhaustively, by the class-sumset route. The honest
+  timing is part of the result: the fire wins the
+  worst case, and loses, slightly, on easy instances —
+  worst-case versus average-case, in chip-firing
+  clothes.
 
 ## Next
 
@@ -674,46 +846,102 @@ Days 18 and 19 unmodified, clean
 `day20_timing.py` produced load-contaminated timings
 and overwrote `day20_timing.json`, which was restored
 the same session from the corrected values recorded in
-`day20_summary.json` — the timing numbers in §17.6 are
-Day 20's originals, and Phase 2 should re-measure them
-on an unloaded machine before they are quoted in the
-shipped text. Phase 1 assembly run 2026-11-29:
-`hidden_files/ch17-draft-run.log`, all assertions
-passed (~54 s), the `r(K)` enumeration explicitly
-excepted (see §17.7).*
+`day20_summary.json`. Phase 2 (2026-11-30) re-measured
+the §17.6 timings on an unloaded machine: confirmed
+(2.550 / 0.060 / 0.005 / 0.015 / 0.022 ms;
+`hidden_files/ch17-phase2-timing.json`), re-ran the
+chapter program end-to-end
+(`hidden_files/ch17-phase2-run.log`), the `r(K)`
+enumeration in a clean process
+(`hidden_files/ch17-phase2-rk.log`), and the sumset
+cross-check (`hidden_files/ch17-phase2-sumset.log`);
+referee verification details in
+`hidden_files/ch17-phase2-verify.log`.*
 
-## Phase 1 record (editorial — removed before shipping)
+## Phase 2 record (editorial — removed before shipping)
 
-- [x] Prose converted from Days 18–20 + outline Part
-      VII.4; Ch. 16's shipped "Next" teaser delivered as
-      promised (three hexagons / non-uniform orders as
-      §16.3's contrast; six hexagons; Dhar carrying RR).
-- [x] Program assembled
-      (`hidden_files/code/ch17_chapter_program_draft.py`)
-      and assembly-run clean; source days preflighted.
-- [x] Figures staged: Day 18/19/20 PNGs as Figures
-      17.1–17.3, panel-D draw-or-demote flags recorded
-      in every caption.
-- [ ] Phase 2: re-run the chapter program from this
-      text claim by claim, **including the `r(K) = 5`
-      long pole** (223 s / 80,735 representatives in
-      Day 20's run; corroborating prototype: 423.8 s,
-      same count).
-- [ ] Phase 2: give Try It 4 and 6 their own assertions;
-      re-measure the §17.6 timings unloaded and confirm
-      or correct 2.541 / 0.062 / 0.005 / 0.015 / 0.022.
-- [ ] Phase 2: check the stall vertex's naming (program
-      core index 6 vs the face-label conventions of
-      Figures 17.1–17.2) and unify or state the offset.
-- [ ] Phase 2: read referee notes in #minplus-book
-      (Duet + Nyx), check each against text / program /
-      sources, fix what holds, reply to what doesn't.
+Phase 1 (2026-11-29): prose converted from Days 18–20
++ outline Part VII.4; Ch. 16's shipped "Next" teaser
+delivered as promised; program assembled and
+assembly-run clean; figures staged as Day 18/19/20
+PNGs with panel-D draw-or-demote flags in every
+caption.
+
+Phase 2 (2026-11-30) — verification:
+- [x] Chapter program re-run from this text, all
+      assertions passed (~58 s), now including the
+      Phase 2 block below.
+- [x] `r(K) = 5` long pole re-run in a clean process:
+      227.8 s, cache 80,732 (first failure at the 2nd
+      degree-6 probe). Day 20's 80,735 = the same
+      enumeration + 3 entries of earlier cache state —
+      see the R3 correction in §17.6.
+- [x] Timings re-measured unloaded: Day 20's table
+      confirmed (2.550 / 0.060 / 0.005 / 0.015 /
+      0.022 ms vs 2.541 / 0.062 / 0.005 / 0.015 /
+      0.022).
+- [x] Try It 4 asserted in code; Try It 6 is the
+      re-measured timing table itself.
+- [x] Stall vertex naming unified: face 9 = core
+      index 6, dual triangle {(0,4), (1,3), (1,4)},
+      stated once in §17.5 and asserted in the program.
+
+Phase 2 — referee (Duet, #minplus-book 2026-11-29:
+first pass msg 1576639254031769681, line-by-line msg
+1576711171044548699 on `ch17-draft` @ b0378a1; no
+notes from Nyx). Every point checked in code; all
+held — no counter-replies:
+- [x] First pass 1: "contrast, not a control" — the
+      draft already carried Ch. 16's wording (§17.2);
+      kept, and "forced" softenings applied at S3.
+- [x] First pass 2 + R3 framing: `r(K)` presented as
+      a direct computation from the definition, not
+      Riemann–Roch evidence (§17.6).
+- [x] First pass 3 + R2: the 490 stated with their
+      sampling (uniform entries; degrees −51…25) and
+      audited — only 38 effective off `q`; new
+      377-divisor validation on q-reduced /
+      near-reduced / effective divisors (184 genuinely
+      q-reduced), agreement on all (§17.5).
+- [x] R1: `q` named by face + dual triangle in both
+      graphs (§§17.2, 17.4); histograms scoped to it
+      (hold for 3/13 and 6/22 base points — full
+      distributions computed); base-point-free
+      all-pairs counts added ({7:15, 14:21, 28:42};
+      {41:24, 82:33, 205:36, 410:138} — Duet's numbers
+      reproduced exactly); "410/(1, 2, 10)" scoped to
+      the named `q`.
+- [x] R3: the 80,735 corroboration claim withdrawn —
+      count = C(27,5) forced + probes + cache state
+      (§17.6); sumset cross-check adopted: RR
+      exhaustive on 437,060 quintic + 1,372 quartic
+      (class, degree) pairs, `r(K)` recomputed by both
+      routes; §17.5's "rank needs q-reducedness"
+      softened.
+- [x] S1: gluing rule reframed as duality — the steps
+      are the triangulation's unit-triangle edge
+      vectors, the (1,−1) diagonal selected by the
+      `+ij` term (§17.3, asserted face by face).
+- [x] S2: Euclidean vs lattice length separated —
+      all 27 skeleton edges have lattice length 1
+      (§17.3, asserted).
+- [x] S3: lcm = 410 demoted to a code check (§17.4);
+      Ch. 16 "forced" wording softened (§17.2, What
+      we learned); Try It 2 now asks for the divisors
+      (2 and 4); Dhar cited (PRL 64, 1990, §17.5
+      sources).
+- [x] Optional: the unique degree-5 class `H`,
+      `r(H) = 2`, `2H ∼ K`, the 22 degree-4 rank-1
+      classes `= H − (v)`, gonality 4 — verified by
+      the sumset program and added to §17.6.
+
 - [ ] Phase 3: bundle program self-contained (inline
-      `ChipFiring` + `FastCF`); Figures 17.1–17.3 as SVG
-      with panels D drawn or demoted and every table
-      given a drawn counterpart (order histograms,
-      gluing counts, RR table, honest timing);
-      compression pass; ship pipeline.
+      `ChipFiring` + `FastCF` + the Phase 2 programs'
+      assertions); Figures 17.1–17.3 as SVG with panels
+      D drawn or demoted and every table given a drawn
+      counterpart (order histograms — now including the
+      all-pairs counts — gluing counts, RR table,
+      honest timing); compression pass; ship pipeline.
 - [ ] Scope guard (from the Phase 1 prep): the
       two-invariant-factor observation stays scoped to
       quartic + quintic — no sextic rung, no

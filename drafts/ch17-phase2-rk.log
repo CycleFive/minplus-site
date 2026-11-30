@@ -1,0 +1,23 @@
+  s=0: 1 combos, cache now 1
+  s=1: 22 combos, cache now 23
+  s=2: 253 combos, cache now 276
+  s=3: 2024 combos, cache now 2300
+  s=4: 12650 combos, cache now 14950
+  s=5: 65780 combos, cache now 80730
+  s=6: 2 combos, cache now 80732
+r(K) = 5 in 227.8 s; cache at finish = 80732; first failure at s=6, probe #2 (combo (0, 0, 0, 0, 0, 1))
+Traceback (most recent call last):
+  File "/home/hatch/workspace/goals/tropical-geometry-study/hidden_files/code/ch17_phase2_rk.py", line 66, in <module>
+    assert len(fast._cache) == 80735, len(fast._cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 80732
+
+NOTE (2026-11-30, same session): the AssertionError above is the
+script's over-specific expectation (80,735 / probe #5, inferred from
+Day 20's number), not a failure of the computation: r(K) = 5 in
+227.8 s stands as printed. The script's asserts were corrected to
+the clean-process values (80,732 / probe #2), the probe order was
+re-verified cheaply in ch17-phase2-rk-probe-check.log (probe #1
+passes, probe #2 fails), and the difference is accounted for in
+the draft text (Section 17.6): Day 20's cache held 3 entries from
+earlier computations in that process.

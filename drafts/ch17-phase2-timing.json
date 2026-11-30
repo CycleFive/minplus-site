@@ -1,0 +1,8 @@
+{
+ "n13_subsets": 4095,
+ "brute_ms_reduced_n13": 2.5504271189371743,
+ "dhar_ms_reduced_n13": 0.060105323791503906,
+ "brute_ms_effective_n13": 0.005380312601725261,
+ "dhar_ms_effective_n13": 0.014801820119222006,
+ "dhar_ms_n22": 0.021723906199137367
+}
