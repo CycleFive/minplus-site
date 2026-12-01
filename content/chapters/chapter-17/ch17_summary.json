@@ -1,0 +1,129 @@
+{
+ "quartic": {
+  "jac": [
+   7,
+   28
+  ],
+  "order": 196,
+  "vertex_order_hist": {
+   "7": 2,
+   "14": 4,
+   "28": 6
+  },
+  "shared_edges": [
+   [
+    7,
+    13
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    13,
+    14
+   ]
+  ],
+  "central_vertex": 13
+ },
+ "quintic": {
+  "jac": [
+   82,
+   410
+  ],
+  "order": 33620,
+  "vertex_order_hist": {
+   "41": 2,
+   "205": 3,
+   "410": 16
+  },
+  "shared_edges": 9,
+  "disjoint_pairs": 6
+ },
+ "dhar": {
+  "validated": 490,
+  "stall_vertex_core_index": 6,
+  "stall_chips": 3,
+  "burnt": 21
+ },
+ "quintic_rr_rows": 9,
+ "quintic_rK": "5 (Day 20; Phase 2 clean re-run 227.8 s, cache 80732)",
+ "phase2": {
+  "all_pairs_quartic": {
+   "7": 15,
+   "14": 21,
+   "28": 42
+  },
+  "all_pairs_quintic": {
+   "41": 24,
+   "82": 33,
+   "205": 36,
+   "410": 138
+  },
+  "hist_holds_for_q": [
+   3,
+   6
+  ],
+  "hard_validation": [
+   377,
+   184
+  ]
+ },
+ "sumset": {
+  "quartic_pairs": 1372,
+  "quintic_pairs": 437060,
+  "rK_quartic": 2,
+  "rK_quintic": 5,
+  "gonality_quartic": 3,
+  "gonality_quintic": 4,
+  "max_rank_by_degree_quartic": [
+   0,
+   0,
+   0,
+   1,
+   2,
+   2
+  ],
+  "max_rank_by_degree_quintic": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   2,
+   2,
+   2,
+   3,
+   4,
+   5,
+   5
+  ],
+  "H": {
+   "degree": 5,
+   "rank": 2,
+   "unique": true,
+   "two_H_is_K": true,
+   "degree4_rank1_classes": 22,
+   "degree4_rank1_are_H_minus_vertex": true
+  },
+  "rK_long_pole": "direct enumeration 227.8 s clean process, cache 80732 -- Phase 2 evidence, documented in the header, NOT re-run in this bundle"
+ },
+ "timing": {
+  "n13_subsets": 4095,
+  "drawn_day20_originals_ms": {
+   "brute_reduced_n13": 2.541,
+   "dhar_reduced_n13": 0.062,
+   "brute_effective_n13": 0.005,
+   "dhar_effective_n13": 0.015,
+   "dhar_n22": 0.022
+  },
+  "phase2_remeasured_ms": {
+   "brute_reduced_n13": 2.5504271189371743,
+   "dhar_reduced_n13": 0.060105323791503906,
+   "brute_effective_n13": 0.005380312601725261,
+   "dhar_effective_n13": 0.014801820119222006,
+   "dhar_n22": 0.021723906199137367
+  },
+  "note": "Phase 2 re-measurement (ch17-phase2-timing.json) confirmed the Day 20 originals; the values drawn in the chapter are the Day 20 originals."
+ }
+}
