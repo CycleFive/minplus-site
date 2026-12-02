@@ -1,0 +1,5 @@
+Essay 1 (Welschinger): Table 1 arithmetic consistent; 1+5+3 split matches Day 3.  Def. 3.8 NOT yet implemented -- Phase 2.
+Essay 2 (Bezout): all pairwise |det| = 1 (smoothness); claimed totals 1, 2, 2 match d1*d2.  Nudges NOT yet re-run from Morrison's definitions -- Phase 2.
+Essay 3 (Block-Gottsche): G_3 and G_4 evaluations 12/8 and 620/240 check; elevator dies at q = -1.  Derivation from the refined definition + s > 0 rows NOT done -- Phase 2.
+Essay 4 (tree space): T6/T7 censuses, Euler characteristics (25, -119), Betti numbers from the claimed ranks ((1,0,24), (1,0,0,120)) and incidence counts all consistent.  Boundary ranks + T6 SNF NOT yet recomputed -- Phase 2.  T7 integral H_2 OPEN.
+ALL CHAPTER-18 PHASE-1 CONSISTENCY ASSERTIONS PASSED (heavy reproductions deferred to Phase 2 -- see header)
