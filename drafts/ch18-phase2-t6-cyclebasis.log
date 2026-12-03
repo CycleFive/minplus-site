@@ -1,0 +1,4 @@
+81 fundamental cycles built; all lie in ker d_1
+d_2 expressed in the fundamental-cycle basis; B X = d_2 verified entrywise
+unit-pivot SNF of d_2 in the cycle basis: 81 pivots, all +-1 -> H_1(T_6; Z) = ker d_1 / im d_2 = 0 exactly, and H_*(T_6; Z) = Z, 0, Z^24 torsion-free
+ALL T6 CYCLE-BASIS ASSERTIONS PASSED

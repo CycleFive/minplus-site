@@ -1,0 +1,26 @@
+=== T_6 ===
+  splits: 25 by min-side {2: 15, 3: 10}
+  face census by size: {1: 25, 2: 105, 3: 105}
+  every ridge in exactly 3 maximal faces; 105 ridges
+  d^2 = 0 on every consecutive pair
+  d_1: 25x105, rank 24 (three primes agree); unit-pivot SNF clears it with 24 pivots -> all elementary divisors 1
+  d_2: 105x105, rank 81 (three primes agree); unit-pivot SNF clears it with 81 pivots -> all elementary divisors 1
+  Betti [1, 0, 24], chi 25; integral homology torsion-free in every degree (unit pivots above)
+  T6 triangles by #3|3 splits: {1: 90, 0: 15} (15 snowflakes, 90 caterpillars)
+  T6 links: pair split -> Petersen (10 vertices, 15 edges, 3-regular, no 3- or 4-cycles); 3|3 -> K_{3,3}
+=== T_7 ===
+  splits: 56 by min-side {2: 21, 3: 35}
+  face census by size: {1: 56, 2: 490, 3: 1260, 4: 945}
+  every ridge in exactly 3 maximal faces; 1260 ridges
+  d^2 = 0 on every consecutive pair
+  d_1: 56x490, rank 55 (three primes agree); unit-pivot SNF clears it with 55 pivots -> all elementary divisors 1
+  d_2: 490x1260, rank 435 (three primes agree); unit-pivot SNF clears it with 435 pivots -> all elementary divisors 1
+  d_3: 1260x945, rank 825 (three primes agree); unit-pivot SNF clears it with 825 pivots -> all elementary divisors 1
+  Betti [1, 0, 0, 120], chi -119; integral homology torsion-free in every degree (unit pivots above)
+  T7 trees by #3|4 splits: {1: 315, 2: 630} -- the 630 path-shaped (2 cherries) carry TWO 3|4 splits, the 315 branching (3 cherries) carry ONE (M3)
+  T7 links: pair split -> T6 face-for-face (25/105/105 faces contain it); 3|4 split -> join of 3 isolated points with the Petersen graph
+  T_6: balancing holds at all 105 ridges
+  T_7: balancing holds at all 1260 ridges
+  T_6: in-cone points satisfy four-point on all 105 maximal cones; wrong-sign points violate it in 105/105 cones
+  T_7: in-cone points satisfy four-point on all 945 maximal cones; wrong-sign points violate it in 945/945 cones
+ALL TREE-SPACE ASSERTIONS PASSED

@@ -1,0 +1,18 @@
+M1: half-step [2]_q^2 = q + 2 + 1/q, value 0 at q = -1; integer-step gives q^2 + 2 + q^-2, value 4.  Draft's definition corrected to Block-Gottsche's.
+d=3: 3 shapes, 9 marked diagrams
+  G_3(q) derived from the definition: {0: 10, 1: 1, -1: 1} (at 1: 12.0, at -1: 8.0)
+  G_3(0; 0) = {0: 10, 1: 1, -1: 1}  (at -1: 8.0) matches BJP
+  G_3(0; 1) = {0: 8, 1: 1, -1: 1}  (at -1: 6.0) matches BJP
+  G_3(0; 2) = {0: 6, 1: 1, -1: 1}  (at -1: 4.0) matches BJP
+  G_3(0; 3) = {0: 4, 1: 1, -1: 1}  (at -1: 2.0) matches BJP
+  G_3(0; 4) = {0: 2, 1: 1, -1: 1}  (at -1: 0.0) matches BJP
+  per-diagram mu_{S_i} multisets match BJP's Delta_3 table for all s; G(0;s)(-1) = 8 - 2s recovers the Welschinger rows.
+d=4: 12 shapes, 303 marked diagrams
+  G_4(q) derived from the definition: {0: 404, 1: 94, -1: 94, 2: 13, -2: 13, 3: 1, -3: 1} (at 1: 620.0, at -1: 240.0)
+  G_4(0; 0) = {0: 404, 1: 94, -1: 94, 2: 13, -2: 13, 3: 1, -3: 1}  (at -1: 240.0) matches BJP
+  G_4(0; 1) = {0: 264, 1: 70, -1: 70, 2: 11, -2: 11, 3: 1, -3: 1}  (at -1: 144.0) matches BJP
+  G_4(0; 2) = {0: 164, 1: 50, -1: 50, 2: 9, -2: 9, 3: 1, -3: 1}  (at -1: 80.0) matches BJP
+  G_4(0; 3) = {0: 96, 1: 34, -1: 34, 2: 7, -2: 7, 3: 1, -3: 1}  (at -1: 40.0) matches BJP
+  G_4(0; 4) = {0: 52, 1: 22, -1: 22, 2: 5, -2: 5, 3: 1, -3: 1}  (at -1: 16.0) matches BJP
+  G_4(0; 5) = {0: 24, 1: 14, -1: 14, 2: 3, -2: 3, 3: 1, -3: 1}  (at -1: 0.0) matches BJP
+ALL REFINED ASSERTIONS PASSED: G_3, G_4 derived from the Block-Gottsche definition; Gottzsche-Schroeter s-rows reproduced for Delta_3 (s=0..4) and Delta_4 (s=0..5).
