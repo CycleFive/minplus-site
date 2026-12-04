@@ -1,0 +1,88 @@
+{
+ "welschinger": {
+  "row_sums": [
+   8,
+   6,
+   4,
+   2,
+   0
+  ],
+  "W3": 8,
+  "signatures": 9
+ },
+ "bezout": {
+  "totals": [
+   1,
+   2,
+   2
+  ],
+  "exercise7": {
+   "determinants": 12,
+   "all_one": true
+  }
+ },
+ "refined": {
+  "G3": {
+   "-1": 1,
+   "0": 10,
+   "1": 1
+  },
+  "G3_at_1": 12,
+  "G3_at_minus1": 8,
+  "G4": {
+   "-3": 1,
+   "-2": 13,
+   "-1": 94,
+   "0": 404,
+   "1": 94,
+   "2": 13,
+   "3": 1
+  },
+  "G4_at_1": 620,
+  "G4_at_minus1": 240
+ },
+ "treespace": {
+  "T6": {
+   "census": [
+    25,
+    105,
+    105
+   ],
+   "ranks": [
+    24,
+    81
+   ],
+   "betti": [
+    1,
+    0,
+    24
+   ],
+   "integral_homology_torsion_free": true
+  },
+  "T7": {
+   "census": [
+    56,
+    490,
+    1260,
+    945
+   ],
+   "ranks": [
+    55,
+    435,
+    825
+   ],
+   "betti": [
+    1,
+    0,
+    0,
+    120
+   ],
+   "integral_homology_torsion_free": true
+  },
+  "ridges_balanced": {
+   "T6": 105,
+   "T7": 1260,
+   "total": 1365
+  }
+ }
+}
