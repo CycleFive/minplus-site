@@ -1,0 +1,17 @@
+{
+ "gr36": {"f_vector": [65, 550, 1395, 1035], "source": "Speyer-Sturmfels Thm 3.6", "status": "quoted, checked against the paper", "not_flag_complex": "Cor 3.7 via Thm 5.4, 15 missing FFF triangles"},
+ "rank5": {"proper_nonempty_flats": 56, "degree4_chain_monomials": 3476, "with_xE": 5385, "S6_orbits": 35, "m_U56": [1, 5, 10, 10, 5]},
+ "defect_costs": {"rank2": [0, 0, 1, 3], "rank3": [0, 0, 0, 5]},
+ "ladder": [
+  {"d": 3, "genus": 1, "jac": [6], "order": 6, "factors": 1},
+  {"d": 4, "genus": 3, "jac": [7, 28], "order": 196, "factors": 2, "spine": 7},
+  {"d": 5, "genus": 6, "jac": [82, 410], "order": 33620, "factors": 2, "spine": 41},
+  {"d": 6, "genus": 10, "jac": [3152, 9456], "order": 29805312, "factors": 2, "spine": 197},
+  {"d": 7, "genus": 15, "jac": [2, 98350, 688450], "order": 135418115000, "factors": 3, "spine": 281, "hexagons": 15, "shared_edge_pairs": 30, "disjoint_pairs": 75, "triple_meet_vertices": 16, "skeleton": [46, 60], "vertex_orders_at_q": {"7025": 2, "98350": 13, "344225": 12, "688450": 18}, "good_base_points": 15},
+  {"d": 8, "genus": 21, "jac": [4, 19803168, 39606336], "order": 3137323702689792, "factors": 3, "spine": 47, "skeleton": [61, 81]}
+ ],
+ "factor_counts": [1, 2, 2, 2, 3, 3],
+ "spine_primes": [7, 41, 197, 281, 47],
+ "vamos": {"flats": 79, "proper_nonempty": 77, "rays_by_rank": [8, 28, 41], "maximal_cones": 276, "figure": "schematic (demoted: natural projections collapse 77 rays to at most 9 directions)"},
+ "struck": ["Welschinger W3=8 (Ch. 18)", "integral H2(T7;Z) (Ch. 18)", "refined s>0 rows (Ch. 18)", "Hard Lefschetz on U(3,5) (mostly dissolved, Day 12)"]
+}
